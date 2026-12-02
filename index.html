@@ -1,13 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expressive Interfaces</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-    <script src="script.js"></script>
+    <section id="screen1" class="screen-active">
+        <h1>CONTROL / NO CONTROL</h1>
+        <p>Do you feel in control?</p>
+        <button onclick="showScreen('screen2')">ENTER</button>
+    </section>
+
+    <section id="screen2" class="screen">
+        <h1>MAKE A CHOICE</h1>
+        <p>How much control do you think you have?</p>
+
+        <button onclick="chooseAnswer('Yes')">YES</button>
+        <button onclick="chooseAnswer('No')">NO</button>
+        <button onclick="chooseAnswer('Maybe')">MAYBE</button>
+
+        <p id="response"></p>
+    </section>
+
+    <section id="screen3" class="screen">
+        <h1>CLICK THE BUTTON</h1>
+        <p>Some things aren't as easy as they seem.</p>
+
+        <button id="movingButton" onclick="moveButton()">CLICK ME</button>
+
+
+        <button onclick="showScreen('screen4')">CONTINUE</button>
+    </section>
+
+    <section id="screen4" class="screen">
+        <h1>WAIT.</h1>
+        <p>You can't just skip whatever you want.</p>
+        <button id="waitButton" onclick="showScreen('screen5')" disabled>CONTINUE</button>
+
+        <section id="screen5" class="screen">
+            <h1>NO CONTROL</h1>
+            <p>Maybe you were never in control to begin with.</p>
+            <button onclick="showScreen('screen1')">START AGAIN</button>
+        </section>
+
+        <script src="script.js"></script>
 </body>
+
 </html>
